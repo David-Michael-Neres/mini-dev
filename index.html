@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini DEV - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mini DEV</h1>
+        <h2>Login</h2>
+
+        <input type="email" id="email" placeholder="Digite seu email">
+        <input type="password" id="senha" placeholder="Digite sua senha">
+
+        <button id="loginBtn">Entrar</button>
+        <button id="registerBtn">Criar Conta</button>
+    </div>
+
+    <!-- Firebase + Configuração -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBt1Ja4WPsonsPjWUN4CUuP99HtBiXw0QE",
+            authDomain: "mini-dev-estudos.firebaseapp.com",
+            projectId: "mini-dev-estudos",
+            storageBucket: "mini-dev-estudos.firebasestorage.app",
+            messagingSenderId: "672147065531",
+            appId: "1:672147065531:web:11a7f22e7ef2b471f1379e"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Tornando auth acessível globalmente
+        window.auth = auth;
+
+        console.log("Firebase e Auth conectados com sucesso");
+    </script>
+
+    <script src="script.js" type="module"></script>
+
+</body>
+</html>
